@@ -193,24 +193,30 @@
         <label>Your name
           <input name="name" type="text" autocomplete="name" required>
         </label>
+        <label>Your email
+          <input name="email" type="email" autocomplete="email" required>
+        </label>
+      </div>
+      <div class="row">
         <label>Organisation <span class="opt">(optional)</span>
           <input name="org" type="text" autocomplete="organization">
         </label>
+        <label>What is it about?
+          <select name="topic">
+            <option>General question</option>
+            <option>Quantum readiness assessment</option>
+            <option>Algorithms and prototypes</option>
+            <option>Post-quantum security</option>
+            <option>Training and workshops</option>
+          </select>
+        </label>
       </div>
-      <label>What is it about?
-        <select name="topic">
-          <option>General question</option>
-          <option>Quantum readiness assessment</option>
-          <option>Algorithms and prototypes</option>
-          <option>Post-quantum security</option>
-          <option>Training and workshops</option>
-        </select>
-      </label>
       <label>Your message
         <textarea name="message" rows="6" required placeholder="Describe your problem or question in your own words."></textarea>
       </label>
-      <button class="btn" type="submit">Write the email</button>
-      <p class="fine" id="form-note">This opens your email app with the message filled in. Nothing is stored on this site.</p>
+      <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn" type="submit" id="send">Send message</button>
+      <p class="fine" id="form-note" role="status">Your message goes straight to my inbox and I'll reply to the email address you give.</p>
     </form>
   </div>
 </section>

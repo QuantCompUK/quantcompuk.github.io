@@ -162,6 +162,10 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--a
 .invalid { border-color: #ff8f8f; }
 form .btn { justify-self: start; }
 form .fine { margin-top: 0; }
+form .ok { color: var(--accent); }
+form .err { color: #ff9c9c; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.btn:disabled { opacity: .6; cursor: default; transform: none; }
 
 footer { border-top: 1px solid var(--line); padding: 28px 0; font-size: 14px; color: var(--muted); }
 .foot { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }

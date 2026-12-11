@@ -22,26 +22,56 @@
 
   var form = document.getElementById("consult");
   var note = document.getElementById("form-note");
+  var sendBtn = document.getElementById("send");
+  var ENDPOINT = "https://formsubmit.co/ajax/" + EMAIL;
+
+  function say(text, kind) {
+    note.textContent = text;
+    note.className = "fine" + (kind ? " " + kind : "");
+  }
+
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     var f = form.elements;
     var ok = true;
-    [f.name, f.message].forEach(function (el) {
-      var bad = !el.value.trim();
+    [f.name, f.email, f.message].forEach(function (el) {
+      var v = el.value.trim();
+      var bad = !v || (el === f.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v));
       el.classList.toggle("invalid", bad);
       if (bad && ok) { el.focus(); ok = false; }
     });
-    if (!ok) {
-      note.textContent = "Please add your name and a message.";
-      return;
-    }
-    var subject = "Consultation: " + f.topic.value;
-    var body = f.message.value.trim() + "\n\n" + f.name.value.trim() +
-      (f.org.value.trim() ? "\n" + f.org.value.trim() : "");
-    window.location.href = "mailto:" + EMAIL +
-      "?subject=" + encodeURIComponent(subject) +
-      "&body=" + encodeURIComponent(body);
-    note.textContent = "Your email app should now be open. If it isn't, write to " + EMAIL + " directly.";
+    if (!ok) return say("Please add your name, a valid email address and a message.", "err");
+    if (f._honey.value) return say("Thank you. Your message has been sent.", "ok");
+
+    var failed = function () {
+      sendBtn.disabled = false;
+      sendBtn.textContent = "Send message";
+      say("Sorry, the message could not be sent. Please email " + EMAIL + " directly.", "err");
+    };
+
+    sendBtn.disabled = true;
+    sendBtn.textContent = "Sending...";
+    say("Sending your message...");
+
+    fetch(ENDPOINT, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify({
+        name: f.name.value.trim(),
+        email: f.email.value.trim(),
+        organisation: f.org.value.trim() || "-",
+        topic: f.topic.value,
+        message: f.message.value.trim(),
+        _subject: "QuantComp UK consultation: " + f.topic.value,
+        _template: "table"
+      })
+    }).then(function (r) { return r.json(); }).then(function (d) {
+      if (String(d.success) !== "true") return failed();
+      form.reset();
+      sendBtn.disabled = false;
+      sendBtn.textContent = "Send message";
+      say("Thank you. Your message has been sent and I'll reply by email.", "ok");
+    }).catch(failed);
   });
 
   /* ---------- Bloch sphere ---------- */
