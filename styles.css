@@ -150,8 +150,9 @@ details p { padding: 0 0 22px; color: var(--muted); }
 /* Contact */
 .contact { background: radial-gradient(700px 400px at 15% 20%, rgba(94, 234, 212, .09), transparent 70%), var(--bg-alt); }
 .contact-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 56px; align-items: start; }
-.mail { margin-top: 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
-.mail #mail-link { color: var(--accent); font-size: clamp(19px, 2.4vw, 24px); font-weight: 600; text-decoration-thickness: 1px; text-underline-offset: 5px; overflow-wrap: anywhere; }
+.mail { margin-top: 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 14px; color: var(--muted); }
+.mail .btn-small { padding: 6px 12px; font-size: 12px; }
+.mail #mail-link { color: var(--muted); font-size: 14px; font-weight: 400; overflow-wrap: anywhere; }
 form { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 28px; display: grid; gap: 18px; }
 .row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 label { display: grid; gap: 8px; font-size: 14px; font-weight: 600; color: #c3cde0; }
