@@ -70,7 +70,7 @@
       form.reset();
       sendBtn.disabled = false;
       sendBtn.textContent = "Send message";
-      say("Thank you. Your message has been sent and I'll reply by email.", "ok");
+      say("Thank you. Your message has been sent and we'll reply by email.", "ok");
     }).catch(failed);
   });
 
