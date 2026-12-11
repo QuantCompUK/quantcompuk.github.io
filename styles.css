@@ -113,6 +113,10 @@ h2 { font-size: clamp(28px, 3.6vw, 40px); font-weight: 660; }
 .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 30px; transition: border-color .2s, transform .2s; }
 .card:hover { border-color: #35486a; transform: translateY(-2px); }
 .num { font: 500 13px/1 var(--mono); color: var(--accent-2); }
+.card-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.card-top .num { font-size: 15px; font-weight: 600; }
+.tag { font: 500 11px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 6px 10px; white-space: nowrap; }
+.steps.plain h3::before { content: none; }
 .card h3 { font-size: 21px; margin: 14px 0 10px; }
 .card p { color: var(--muted); }
 

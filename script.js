@@ -59,10 +59,10 @@
       body: JSON.stringify({
         name: f.name.value.trim(),
         email: f.email.value.trim(),
-        organisation: f.org.value.trim() || "-",
+        company: f.org.value.trim() || "-",
         topic: f.topic.value,
         message: f.message.value.trim(),
-        _subject: "QuantComp UK consultation: " + f.topic.value,
+        _subject: "QuantComp UK enquiry: " + f.topic.value,
         _template: "table"
       })
     }).then(function (r) { return r.json(); }).then(function (d) {
