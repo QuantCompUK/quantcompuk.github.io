@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QuantComp UK | Quantum computing solutions by Sunny Goud Arelli</title>
+<meta name="description" content="Independent quantum computing consulting by Sunny Goud Arelli: feasibility studies, hybrid quantum-classical prototypes, post-quantum security planning and team training.">
+<meta name="author" content="Sunny Goud Arelli">
+<meta name="theme-color" content="#070b14">
+<meta property="og:type" content="website">
+<meta property="og:title" content="QuantComp UK | Quantum computing solutions">
+<meta property="og:description" content="Clear, practical advice on where quantum computing can help your organisation, and where it can't yet.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap nav-row">
+    <a class="brand" href="#top" aria-label="QuantComp UK, home">
+      <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
+        <circle cx="16" cy="16" r="12.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        <ellipse cx="16" cy="16" rx="12.5" ry="4.6" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".55"/>
+        <line x1="16" y1="16" x2="23.5" y2="7.5" stroke="#5eead4" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="23.5" cy="7.5" r="2.4" fill="#5eead4"/>
+      </svg>
+      <span>QuantComp <b>UK</b></span>
+    </a>
+    <nav class="links" aria-label="Main">
+      <a href="#services">Services</a>
+      <a href="#uses">Use cases</a>
+      <a href="#process">Process</a>
+      <a href="#about">About</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-small" href="#contact">Consult me</a>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow">Quantum computing solutions</p>
+      <h1>Find out what quantum computing can do for you, <em>and what it can't yet.</em></h1>
+      <p class="lede">I'm Sunny Goud Arelli. I help organisations work out where quantum computing fits their problems, build working prototypes on today's hardware, and get their security ready for the machines that are coming.</p>
+      <div class="cta-row">
+        <a class="btn" href="#contact">Consult me</a>
+        <a class="btn btn-ghost" href="#services">See what I do</a>
+      </div>
+      <p class="fine">Reaching out costs nothing. Send a question and I'll reply personally.</p>
+    </div>
+
+    <div class="qubit" aria-label="Interactive single-qubit demonstration">
+      <canvas id="bloch" width="520" height="520" role="img" aria-label="A Bloch sphere showing the state of one qubit"></canvas>
+      <div class="readout" aria-live="polite">
+        <div class="prob"><span>|0⟩</span><div class="bar"><i id="p0"></i></div><output id="p0t">100%</output></div>
+        <div class="prob"><span>|1⟩</span><div class="bar"><i id="p1"></i></div><output id="p1t">0%</output></div>
+      </div>
+      <div class="gates" role="group" aria-label="Quantum gates">
+        <button type="button" data-gate="H" title="Hadamard: creates superposition">H</button>
+        <button type="button" data-gate="X" title="Pauli-X: quantum NOT">X</button>
+        <button type="button" data-gate="Z" title="Pauli-Z: phase flip">Z</button>
+        <button type="button" data-gate="S" title="S gate: quarter-turn of phase">S</button>
+        <button type="button" data-gate="M" class="measure" title="Measure the qubit">Measure</button>
+        <button type="button" data-gate="R" class="reset" title="Reset to |0⟩">Reset</button>
+      </div>
+      <p class="caption">One qubit, live. Press <kbd>H</kbd> to put it in superposition, then measure.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="services">
+  <div class="wrap">
+    <p class="eyebrow">Services</p>
+    <h2>Four ways I can help</h2>
+    <div class="cards">
+      <article class="card">
+        <span class="num">01</span>
+        <h3>Quantum readiness assessment</h3>
+        <p>A structured look at your workloads to see which ones could benefit from quantum methods, on what timescale, and which are better served by classical computing. You get a written report with a clear recommendation.</p>
+      </article>
+      <article class="card">
+        <span class="num">02</span>
+        <h3>Algorithms and prototypes</h3>
+        <p>Hybrid quantum-classical prototypes for optimisation, simulation and machine learning problems, built with open tools such as Qiskit, Cirq and PennyLane and run on simulators or cloud quantum hardware, with benchmarks against a classical baseline.</p>
+      </article>
+      <article class="card">
+        <span class="num">03</span>
+        <h3>Post-quantum security planning</h3>
+        <p>An inventory of where your systems rely on cryptography that future quantum computers could break, and a migration plan toward the NIST post-quantum standards, in order of risk.</p>
+      </article>
+      <article class="card">
+        <span class="num">04</span>
+        <h3>Training and workshops</h3>
+        <p>Sessions for engineers and for decision-makers, from a two-hour briefing that cuts through the hype to hands-on courses where your team writes and runs quantum circuits.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="uses">
+  <div class="wrap">
+    <p class="eyebrow">Use cases</p>
+    <h2>Where quantum methods are being explored</h2>
+    <p class="section-lede">These are active research and pilot areas. Part of my job is telling you how close each one is to being useful for your situation.</p>
+    <ul class="uses">
+      <li><h3>Optimisation</h3><p>Routing, scheduling, portfolio selection and resource allocation, where the number of options grows too fast to search.</p></li>
+      <li><h3>Chemistry and materials</h3><p>Simulating molecules and materials for batteries, catalysts and drug discovery, the problem quantum computers were first proposed for.</p></li>
+      <li><h3>Machine learning</h3><p>Quantum kernels and variational models, tested honestly against strong classical baselines.</p></li>
+      <li><h3>Finance</h3><p>Risk analysis and option pricing with quantum versions of Monte Carlo sampling.</p></li>
+      <li><h3>Cybersecurity</h3><p>Protecting long-lived data now against "harvest now, decrypt later" attacks.</p></li>
+      <li><h3>Engineering simulation</h3><p>Early work on quantum approaches to linear systems and differential equations.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band" id="process">
+  <div class="wrap">
+    <p class="eyebrow">Process</p>
+    <h2>How an engagement works</h2>
+    <ol class="steps">
+      <li><h3>Talk</h3><p>You describe the problem. I ask questions until I understand what a good outcome looks like for you.</p></li>
+      <li><h3>Assess</h3><p>I study whether a quantum approach is realistic, what it would take, and what the classical alternatives are.</p></li>
+      <li><h3>Build</h3><p>If it's worth doing, I build a small prototype and measure it against the best classical method.</p></li>
+      <li><h3>Hand over</h3><p>You get the code, the results and a plain-language roadmap your team can carry on with.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band alt" id="about">
+  <div class="wrap about">
+    <div>
+      <p class="eyebrow">About</p>
+      <h2>An independent practice, run by one person</h2>
+    </div>
+    <div class="about-body">
+      <p>QuantComp UK is the consulting practice of <strong>Sunny Goud Arelli</strong>. When you write to me, I'm the one who replies, and I'm the one who does the work.</p>
+      <p>Quantum computing attracts a lot of exaggerated claims. My approach is to stay close to what the hardware and the mathematics support today, to say so plainly when a classical solution is the better choice, and to prepare you for what is likely to change over the next few years.</p>
+      <ul class="values">
+        <li><b>Honest</b> about what current quantum hardware can and can't do.</li>
+        <li><b>Vendor-neutral</b>: I recommend the platform that suits the problem.</li>
+        <li><b>Yours to keep</b>: code, results and documentation are handed over to you.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="faq">
+  <div class="wrap narrow">
+    <p class="eyebrow">FAQ</p>
+    <h2>Common questions</h2>
+    <details>
+      <summary>Do I need to know anything about quantum computing to contact you?</summary>
+      <p>No. Describe your problem in your own words. Explaining the quantum side clearly is my job.</p>
+    </details>
+    <details>
+      <summary>Can quantum computers solve my problem today?</summary>
+      <p>For most business problems, classical computers are still the better tool today. Current quantum hardware is noisy and small. What can be done now is to identify the problems worth preparing for, build and test prototypes, and make sure your security is ready. I'll tell you which of these applies to you.</p>
+    </details>
+    <details>
+      <summary>Do I need my own quantum computer?</summary>
+      <p>No. Quantum hardware from several providers is available over the cloud, and a great deal of useful work can be done on simulators running on ordinary computers.</p>
+    </details>
+    <details>
+      <summary>Why worry about post-quantum security now?</summary>
+      <p>Encrypted data can be copied today and decrypted years later once a large enough quantum computer exists. If your data needs to stay confidential for a long time, the migration is worth planning now. NIST published its first post-quantum cryptography standards in 2024.</p>
+    </details>
+    <details>
+      <summary>Where do you work?</summary>
+      <p>Remotely, with clients anywhere. Write to me and we'll find a time that suits both of us.</p>
+    </details>
+  </div>
+</section>
+
+<section class="band contact" id="contact">
+  <div class="wrap contact-grid">
+    <div>
+      <p class="eyebrow">Contact</p>
+      <h2>Consult me</h2>
+      <p class="section-lede">Tell me what you're working on. Anyone is welcome to write, whether you're a student, a startup or a large organisation.</p>
+      <p class="mail">
+        <a id="mail-link" href="mailto:sunnyarelli@gmail.com">sunnyarelli@gmail.com</a>
+        <button type="button" id="copy" class="btn btn-ghost btn-small">Copy</button>
+      </p>
+      <p class="fine">Sunny Goud Arelli, QuantComp UK</p>
+    </div>
+
+    <form id="consult" novalidate>
+      <div class="row">
+        <label>Your name
+          <input name="name" type="text" autocomplete="name" required>
+        </label>
+        <label>Organisation <span class="opt">(optional)</span>
+          <input name="org" type="text" autocomplete="organization">
+        </label>
+      </div>
+      <label>What is it about?
+        <select name="topic">
+          <option>General question</option>
+          <option>Quantum readiness assessment</option>
+          <option>Algorithms and prototypes</option>
+          <option>Post-quantum security</option>
+          <option>Training and workshops</option>
+        </select>
+      </label>
+      <label>Your message
+        <textarea name="message" rows="6" required placeholder="Describe your problem or question in your own words."></textarea>
+      </label>
+      <button class="btn" type="submit">Write the email</button>
+      <p class="fine" id="form-note">This opens your email app with the message filled in. Nothing is stored on this site.</p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>© <span id="year">2026</span> Sunny Goud Arelli. QuantComp UK.</span>
+    <a href="#top">Back to top</a>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
