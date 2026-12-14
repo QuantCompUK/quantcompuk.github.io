@@ -1,2 +1,3 @@
-# quantcompuk.github.io-
-quantum computing solutions
+# QuantComp UK
+
+Source for the QuantComp UK website: https://quantcompuk.github.io

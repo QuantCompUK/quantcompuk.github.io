@@ -5,6 +5,18 @@
 
   document.getElementById("year").textContent = new Date().getFullYear();
 
+  /* ---------- Mobile menu ---------- */
+
+  var menuBtn = document.getElementById("menu-btn");
+  var navLinks = document.getElementById("nav-links");
+  function setMenu(open) {
+    navLinks.classList.toggle("open", open);
+    menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+  menuBtn.addEventListener("click", function () { setMenu(!navLinks.classList.contains("open")); });
+  navLinks.addEventListener("click", function (e) { if (e.target.tagName === "A") setMenu(false); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") setMenu(false); });
+
   /* ---------- Contact ---------- */
 
   var copyBtn = document.getElementById("copy");
